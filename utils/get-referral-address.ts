@@ -1,7 +1,7 @@
 import { Address, PublicClient, isAddress, getAddress } from 'viem';
-import { getEnsAddress, normalize } from 'viem/ens';
 
 import { config } from 'config';
+import { getEnsAddress } from 'utils/get-ens-address';
 
 export const getReferralAddress = async (
   input: string | null,
@@ -26,9 +26,7 @@ export const getReferralAddress = async (
     if (input.endsWith('lido.fi')) return fallback;
 
     // Trying to get ENS address takes some time, so it is called after another checks
-    const ensAddress = await getEnsAddress(provider, {
-      name: normalize(input),
-    });
+    const ensAddress = await getEnsAddress(input, provider);
     if (ensAddress) return getAddress(ensAddress);
 
     // the provided 'input' is not an Ethereum address, nor a ENS address, returning the fallback
